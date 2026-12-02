@@ -226,6 +226,8 @@ public class NPCAI : MonoBehaviour
             {
                 Item localItem = InventoryManager.Instance.GetSelectedItem(false);
 
+                if (localItem == null) return;
+                
                 if (_desiredItem == localItem || _desiredItem.itemCode == localItem.itemCode - 1)
                 {
                     switch (localItem.quality)

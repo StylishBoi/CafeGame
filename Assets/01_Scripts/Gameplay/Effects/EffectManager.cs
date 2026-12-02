@@ -38,6 +38,7 @@ public class EffectManager : MonoBehaviour
         _negativeCount = 0;
         _positiveCount = 0;
         _totalEffect = 0;
+        
     }
     
     private void StatusCheck()

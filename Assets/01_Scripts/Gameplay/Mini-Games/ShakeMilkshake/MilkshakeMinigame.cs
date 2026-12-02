@@ -33,6 +33,7 @@ public class MilkshakeMinigame : MonoBehaviour
     //Verify the presses
     private int _currentPress;
     private int _currentPosition;
+    private bool _isOver;
 
     //Takes the arrows sprites from the inspector
     public Sprite[] spritesOfArrows = new Sprite[4];
@@ -69,13 +70,21 @@ public class MilkshakeMinigame : MonoBehaviour
     private void OnDisable()
     {
         
-        _currentPosition = 0;
-        _currentPress = 4;
+        _currentPosition = -1;
+        _currentPress = -2;
         MakeArrowsAppear();
+    }
+
+    private void OnEnable()
+    {
+        _isOver = false;
+        _currentPosition = 0;
     }
     
     void Update()
     {
+        if(_isOver || _currentPosition==-1) return;
+        
         if (MinigameInput.Instance.GetMoveUPressed())
         {
             _currentPress = 0;
@@ -128,6 +137,7 @@ public class MilkshakeMinigame : MonoBehaviour
         if (_currentPosition > arrowOrderInts.Length - 1)
         {
             InventoryManager.Instance.AddItem(goodMinigameItem);
+            _isOver = true;
             StartCoroutine(MinigameLeave());
         }
     }
